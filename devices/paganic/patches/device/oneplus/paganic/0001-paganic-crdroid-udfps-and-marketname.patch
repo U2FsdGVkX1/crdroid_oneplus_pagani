@@ -1,0 +1,52 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+Subject: [PATCH] paganic: Enable crDroid UDFPS support and market name
+
+Minimal crDroid-specific additions on top of LineageOS/android_device_oneplus_paganic:
+- Set TARGET_HAS_UDFPS and UDFPS animation offset for the 13T optical sensor
+- Set ro.product.marketname for About Phone display
+---
+ device.mk                                          | 2 ++
+ overlay/OPlusSystemUIResTarget/res/values/dimens.xml | 3 +++
+ properties/vendor.prop                             | 3 +++
+ 3 files changed, 8 insertions(+)
+
+diff --git a/device.mk b/device.mk
+index 5e0bd69..050313e 100644
+--- a/device.mk
++++ b/device.mk
+@@ -23,6 +23,8 @@ PRODUCT_COPY_FILES += \
+     $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630946640660707475.xml
+ 
+ # Fingerprint
++TARGET_HAS_UDFPS := true
++
+ $(call soong_config_set,surfaceflinger,udfps_lib,//hardware/oplus:libudfps_extension.oplus)
+ $(call soong_config_set_bool,qtidisplay,oplus_udfps,true)
+ 
+diff --git a/overlay/OPlusSystemUIResTarget/res/values/dimens.xml b/overlay/OPlusSystemUIResTarget/res/values/dimens.xml
+index c69c044..ab51f8e 100644
+--- a/overlay/OPlusSystemUIResTarget/res/values/dimens.xml
++++ b/overlay/OPlusSystemUIResTarget/res/values/dimens.xml
+@@ -23,4 +23,7 @@
+ 
+     <!-- Bottom margin size when fingerprint in display is active -->
+     <dimen name="keyguard_indication_margin_bottom">400px</dimen>
++
++    <!-- Udfps fingerprint animation -->
++    <dimen name="udfps_animation_offset">-12dp</dimen>
+ </resources>
+diff --git a/properties/vendor.prop b/properties/vendor.prop
+index 5563c40..72d371f 100644
+--- a/properties/vendor.prop
++++ b/properties/vendor.prop
+@@ -1,5 +1,8 @@
+ # Bluetooth
+ bluetooth.device.default_name=OnePlus 13T
+ 
++# Device name
++ro.product.marketname=OnePlus 13T
++
+ # USB
+ vendor.usb.product_string=OnePlus 13T
+-- 
+2.43.0

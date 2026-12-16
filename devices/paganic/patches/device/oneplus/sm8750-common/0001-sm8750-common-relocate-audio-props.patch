@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+Subject: [PATCH] sm8750-common: Relocate audio.sys props to address sepolicy denials
+
+Move audio.sys.* props from vendor.prop to system_ext.prop to prevent
+SELinux denials from vendor_init. (RKP hostname was merged upstream in
+LineageOS sm8750-common commit 847d661.)
+---
+ properties/system_ext.prop | 3 +++
+ properties/vendor.prop     | 3 ---
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/properties/system_ext.prop b/properties/system_ext.prop
+index dc235e3..4ac19c9 100644
+--- a/properties/system_ext.prop
++++ b/properties/system_ext.prop
+@@ -1,4 +1,7 @@
+ # Audio
++audio.sys.mute.latency.factor=2
++audio.sys.noisy.broadcast.delay=500
++audio.sys.offload.pstimeout.secs=3
+ qcom.hw.aac.encoder=true
+ ro.audio.ihaladaptervendorextension_enabled=true
+ ro.oplus.audio.aidl_volume=true
+diff --git a/properties/vendor.prop b/properties/vendor.prop
+index 2b98267..54dbd4f 100644
+--- a/properties/vendor.prop
++++ b/properties/vendor.prop
+@@ -6,9 +6,6 @@ af.fast_track_multiplier=1
+ audio.deep_buffer.media=true
+ audio.offload.min.duration.secs=30
+ audio.offload.video=true
+-audio.sys.mute.latency.factor=2
+-audio.sys.noisy.broadcast.delay=500
+-audio.sys.offload.pstimeout.secs=3
+ persist.vendor.audio.fluence.voicecall=true
+ persist.vendor.audio.spf_restart=true
+ ro.af.client_heap_size_kbyte=7168
+-- 
+2.43.0

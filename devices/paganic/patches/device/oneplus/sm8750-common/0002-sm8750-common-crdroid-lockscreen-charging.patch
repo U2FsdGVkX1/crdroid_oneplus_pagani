@@ -1,0 +1,116 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+Subject: [PATCH] sm8750-common: Fix crDroid lockscreen charging and VOOC display
+
+- Add config_currentInfoDivider=1 RRO for accurate mA/W readout on lockscreen
+- Set mA-based charging thresholds for SettingsLib ("Charging rapidly")
+- Enable VOOC fast charger status detection on lockscreen
+---
+ common.mk                                          |  1 +
+ .../packages/SettingsLib/res/values/config.xml     | 14 ++++++++++++++
+ .../OPlusFrameworksResCommon/res/values/config.xml |  6 ++++++
+ overlay/OPlusSystemUIResCommon/Android.bp          |  9 +++++++++
+ overlay/OPlusSystemUIResCommon/AndroidManifest.xml | 11 +++++++++++
+ .../OPlusSystemUIResCommon/res/values/config.xml   | 10 ++++++++++
+ 6 files changed, 51 insertions(+)
+ create mode 100644 overlay-lineage/frameworks/base/packages/SettingsLib/res/values/config.xml
+ create mode 100644 overlay/OPlusSystemUIResCommon/Android.bp
+ create mode 100644 overlay/OPlusSystemUIResCommon/AndroidManifest.xml
+ create mode 100644 overlay/OPlusSystemUIResCommon/res/values/config.xml
+
+diff --git a/common.mk b/common.mk
+index a2a92e4..5cde86d 100644
+--- a/common.mk
++++ b/common.mk
+@@ -344,6 +344,7 @@ PRODUCT_PACKAGES += \
+     NcmTetheringOverlay \
+     OPlusFrameworksResCommon \
+     OPlusSettingsResCommon \
++    OPlusSystemUIResCommon \
+     WifiResTarget
+ 
+ ifneq ($(TARGET_IS_TABLET),true)
+diff --git a/overlay-lineage/frameworks/base/packages/SettingsLib/res/values/config.xml b/overlay-lineage/frameworks/base/packages/SettingsLib/res/values/config.xml
+new file mode 100644
+index 0000000..ca86e7b
+--- /dev/null
++++ b/overlay-lineage/frameworks/base/packages/SettingsLib/res/values/config.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++     SPDX-FileCopyrightText: crDroid Android Project
++     SPDX-License-Identifier: Apache-2.0
++-->
++<resources>
++
++    <!-- Threshold in micro watts below which a charger is rated as "slow"; 1A @ 5V -->
++    <integer name="config_chargingSlowlyThreshold">5000</integer>
++
++    <!-- Threshold in micro watts above which a charger is rated as "fast"; 1.5A @ 5V -->
++    <integer name="config_chargingFastThreshold">7500</integer>
++
++</resources>
+diff --git a/overlay/OPlusFrameworksResCommon/res/values/config.xml b/overlay/OPlusFrameworksResCommon/res/values/config.xml
+index 1cdefe4..d70abba 100644
+--- a/overlay/OPlusFrameworksResCommon/res/values/config.xml
++++ b/overlay/OPlusFrameworksResCommon/res/values/config.xml
+@@ -127,4 +127,10 @@
+ 
+     <!-- Whether the device enable the non-standalone (NSA) mode of 5G NR.-->
+     <bool name="config_telephony5gNonStandalone">true</bool>
++
++    <!-- Whether device has VOOC charging support -->
++    <bool name="config_hasVoocCharger">true</bool>
++
++    <!-- Path to fast charging status file to detect whether an oem fast charger is active -->
++    <string name="config_oemFastChargerStatusPath" translatable="false">"/sys/class/oplus_chg/battery/fast_charge"</string>
+ </resources>
+diff --git a/overlay/OPlusSystemUIResCommon/Android.bp b/overlay/OPlusSystemUIResCommon/Android.bp
+new file mode 100644
+index 0000000..f98a2bd
+--- /dev/null
++++ b/overlay/OPlusSystemUIResCommon/Android.bp
+@@ -0,0 +1,9 @@
++//
++// SPDX-FileCopyrightText: crDroid Android Project
++// SPDX-License-Identifier: Apache-2.0
++//
++
++runtime_resource_overlay {
++    name: "OPlusSystemUIResCommon",
++    device_specific: true,
++}
+diff --git a/overlay/OPlusSystemUIResCommon/AndroidManifest.xml b/overlay/OPlusSystemUIResCommon/AndroidManifest.xml
+new file mode 100644
+index 0000000..aad129c
+--- /dev/null
++++ b/overlay/OPlusSystemUIResCommon/AndroidManifest.xml
+@@ -0,0 +1,11 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++     SPDX-FileCopyrightText: crDroid Android Project
++     SPDX-License-Identifier: Apache-2.0
++-->
++<manifest xmlns:android="http://schemas.android.com/apk/res/android"
++          package="com.android.systemui.overlay.oplus">
++    <overlay android:targetPackage="com.android.systemui"
++             android:isStatic="true"
++             android:priority="300" />
++</manifest>
+diff --git a/overlay/OPlusSystemUIResCommon/res/values/config.xml b/overlay/OPlusSystemUIResCommon/res/values/config.xml
+new file mode 100644
+index 0000000..125c187
+--- /dev/null
++++ b/overlay/OPlusSystemUIResCommon/res/values/config.xml
+@@ -0,0 +1,10 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++     SPDX-FileCopyrightText: crDroid Android Project
++     SPDX-License-Identifier: Apache-2.0
++-->
++<resources>
++
++    <!-- Charging info current divider, if needed -->
++    <integer name="config_currentInfoDivider" translatable="false">1</integer>
++</resources>
+-- 
+2.43.0

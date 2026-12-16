@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  OnePlus 13T (paganic / PKX110 / 24821) local manifest for crDroid 17.0.
+  Uses 100% upstream LineageOS (lineage-24.0) + TheMuppets (lineage-24.0) repositories
+  with zero forked trees. Remote "github" is defined by crdroidandroid/android default.xml
+  and resolves to https://github.com/.
+-->
+<manifest>
+  <!-- Device trees -->
+  <project path="device/oneplus/paganic"
+           name="LineageOS/android_device_oneplus_paganic"
+           remote="github"
+           revision="lineage-24.0" />
+  <project path="device/oneplus/sm8750-common"
+           name="LineageOS/android_device_oneplus_sm8750-common"
+           remote="github"
+           revision="lineage-24.0" />
+
+  <!-- Hardware HALs -->
+  <project path="hardware/oplus"
+           name="LineageOS/android_hardware_oplus"
+           remote="github"
+           revision="lineage-24.0" />
+
+  <!-- Inline kernel sources (shallow clone for CI speed) -->
+  <project path="kernel/oneplus/sm8750"
+           name="LineageOS/android_kernel_oneplus_sm8750"
+           remote="github"
+           revision="lineage-24.0"
+           clone-depth="1" />
+  <project path="kernel/oneplus/sm8750-modules"
+           name="LineageOS/android_kernel_oneplus_sm8750-modules"
+           remote="github"
+           revision="lineage-24.0"
+           clone-depth="1" />
+  <project path="kernel/oneplus/sm8750-devicetrees"
+           name="LineageOS/android_kernel_oneplus_sm8750-devicetrees"
+           remote="github"
+           revision="lineage-24.0"
+           clone-depth="1" />
+
+  <!-- Proprietary vendor blobs & firmware (Git LFS enabled) -->
+  <project path="vendor/oneplus/paganic"
+           name="TheMuppets/proprietary_vendor_oneplus_paganic"
+           remote="github"
+           revision="lineage-24.0"
+           clone-depth="1" />
+  <project path="vendor/oneplus/sm8750-common"
+           name="TheMuppets/proprietary_vendor_oneplus_sm8750-common"
+           remote="github"
+           revision="lineage-24.0"
+           clone-depth="1" />
+</manifest>

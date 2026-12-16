@@ -1,0 +1,15 @@
+# Never commit private signing keys, cloud state, or local build outputs
+keys/
+*.pk8
+*.pem
+*.jks
+*.key
+.azure_spot_state.json
+crdroid-17/
+rom-src/
+artifacts/
+out/
+.ccache/
+*.log
+__pycache__/
+*.pyc
